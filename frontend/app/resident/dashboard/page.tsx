@@ -1,10 +1,7 @@
-import RoomManagement from "@/components/rooms/RoomManagement";
-
 const page = () => {
     return (
-        <div>
-            I am resident
-            <RoomManagement/>
+        <div className=" text-xl p-2">
+            Resident dashboard page,this page is currently under construction...
         </div>
     );
 }
