@@ -99,6 +99,33 @@ Both `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` can b
 
 > Check out [the docs for Local Development](https://supabase.com/docs/guides/getting-started/local-development) to also run Supabase locally.
 
+## Role-based authentication setup
+
+Install the direct Supabase JavaScript dependency and use the existing SSR package:
+
+```bash
+npm install
+```
+
+The application requires:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=[SUPABASE PROJECT URL]
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=[SUPABASE PUBLISHABLE OR ANON KEY]
+```
+
+Never add a Supabase service-role key to browser-exposed environment variables.
+
+Execute [`supabase/migrations/20261212000000_role_based_auth.sql`](./supabase/migrations/20261212000000_role_based_auth.sql) in the Supabase SQL Editor. The migration is safe to rerun and:
+
+- preserves the existing `roles` table while migrating `role_name` to `name`;
+- creates or preserves `profiles`, including the `role_id` foreign key;
+- seeds `admin`, `manager`, and `resident`;
+- enables RLS and role-protected profile policies;
+- creates `get_my_role()` and the admin-only `assign_user_role()` function.
+
+For the initial admin bootstrap, execute a one-time, audited SQL Editor statement that assigns the admin role to the intended `auth.users.id`. After that, use `public.assign_user_role(target_user_id, 'admin')` only from an account that already has the admin role.
+
 ## Feedback and issues
 
 Please file feedback and issues over on the [Supabase GitHub org](https://github.com/supabase/supabase/issues/new/choose).
