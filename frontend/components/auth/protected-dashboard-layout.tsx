@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 
-import { LogoutButton } from "@/components/auth/logout-button";
+import { DashboardLayout } from "@/components/dashboard/dashboard-layout";
 import {
   requireRole,
   type UserRole,
@@ -26,15 +26,12 @@ async function ProtectedDashboard({
   role,
   children,
 }: ProtectedDashboardLayoutProps) {
-  await requireRole([role]);
+  const authorizedRole = await requireRole([role]);
 
   return (
-    <main className="min-h-svh p-6">
-      <div className="mx-auto flex max-w-5xl justify-end">
-        <LogoutButton />
-      </div>
+    <DashboardLayout role={authorizedRole}>
       {children}
-    </main>
+    </DashboardLayout>
   );
 }
 
